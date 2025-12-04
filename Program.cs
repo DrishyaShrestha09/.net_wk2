@@ -202,6 +202,66 @@ namespace ConsoleApp1
 
             // Show all devices with details and special methods
             store.ShowAllDeviceDetails();
+
+            // week6 task 2
+            CalculateDelegate calc;
+
+            calc = Calculate.Add;
+            Console.WriteLine("Add(10, 5) = " + calc(10, 5));
+
+            calc = Calculate.Subtract;
+            Console.WriteLine("Subtract(10, 5) = " + calc(10, 5));
+
+            Console.Write("\nEnter Original Price: ");
+            double originalPrice = Convert.ToDouble(Console.ReadLine());
+
+            Console.WriteLine("\n---- Discount Calculations ----");
+
+            Console.WriteLine("Festival Discount (20%): " +
+                Calculate.CalculateFinalPrice(originalPrice, Calculate.FestivalDiscount));
+
+            Console.WriteLine("Seasonal Discount (10%): " +
+                Calculate.CalculateFinalPrice(originalPrice, Calculate.SeasonalDiscount));
+
+            Console.WriteLine("No Discount: " +
+                Calculate.CalculateFinalPrice(originalPrice, Calculate.NoDiscount));
+
+            Console.WriteLine("Lambda Discount (30%): " +
+                Calculate.CalculateFinalPrice(originalPrice, price => price * 0.7));
+
+            // week6 task 6
+            List<TourBooking> tours = new List<TourBooking>
+            {
+                new TourBooking { CustomerName = "Ridan", Destination = "Thailand", Price = 35000, DurationInDay = 5, IsInternational = true },
+                new TourBooking { CustomerName = "Sita", Destination = "Pokhara", Price = 8000, DurationInDay = 3, IsInternational = false },
+                new TourBooking { CustomerName = "Bikash", Destination = "Singapore", Price = 55000, DurationInDay = 6, IsInternational = true },
+                new TourBooking { CustomerName = "Kamal", Destination = "Chitwan", Price = 12000, DurationInDay = 4, IsInternational = false },
+                new TourBooking { CustomerName = "Asha", Destination = "Dubai", Price = 48000, DurationInDay = 5, IsInternational = true }
+            };
+
+            var filtered = tours
+                .Where(t => t.Price > 10000 && t.DurationInDay > 4)
+                .Select(t => new
+                {
+                    t.CustomerName,
+                    t.Destination,
+                    Category = t.IsInternational ? "International" : "Domestic",
+                    t.Price
+                })
+                .OrderBy(t => t.Category == "International")
+                .ThenBy(t => t.Price);
+
+            Console.WriteLine("=== Tour Summary Report ===\n");
+
+            foreach (var t in filtered)
+            {
+                Console.WriteLine($"Customer: {t.CustomerName}");
+                Console.WriteLine($"Destination: {t.Destination}");
+                Console.WriteLine($"Category: {t.Category}");
+                Console.WriteLine($"Price: Rs. {t.Price}");
+                Console.WriteLine("-----------------------------------");
+            }
+
         }
 
     }
